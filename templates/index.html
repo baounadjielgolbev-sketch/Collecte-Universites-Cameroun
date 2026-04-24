@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collecte - Écoles Supérieures Cameroun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2d8f6e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #1a5f7a;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #2d8f6e;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2d8f6e;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2d8f6e 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+        
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        
+        @media (max-width: 700px) {
+            .row, .row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎓 Collecte d'informations</h1>
+            <p class="subtitle">Établissements d'enseignement supérieur du Cameroun</p>
+            
+            <form action="/submit" method="POST">
+                <div class="form-group">
+                    <label class="required">Nom de l'établissement</label>
+                    <input type="text" name="nom_ecole" required placeholder="Ex: Université de Yaoundé I, Institut Universitaire de la Côte, etc.">
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label class="required">Ville</label>
+                        <select name="ville" required>
+                            <option value="">Sélectionnez une ville</option>
+                            <option value="Yaoundé">Yaoundé</option>
+                            <option value="Douala">Douala</option>
+                            <option value="Garoua">Garoua</option>
+                            <option value="Bafoussam">Bafoussam</option>
+                            <option value="Bamenda">Bamenda</option>
+                            <option value="Bertoua">Bertoua</option>
+                            <option value="Ebolowa">Ebolowa</option>
+                            <option value="Maroua">Maroua</option>
+                            <option value="Ngaoundéré">Ngaoundéré</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Département / Région</label>
+                        <input type="text" name="departement" placeholder="Ex: Mfoundi, Wouri, etc.">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label class="required">Type d'établissement</label>
+                        <select name="type_etablissement" required>
+                            <option value="Université publique">Université publique</option>
+                            <option value="Université privée">Université privée</option>
+                            <option value="Grande École publique">Grande École publique</option>
+                            <option value="Grande École privée">Grande École privée</option>
+                            <option value="Institut universitaire">Institut universitaire</option>
+                            <option value="École supérieure">École supérieure</option>
+                            <option value="Faculté">Faculté</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Statut</label>
+                        <select name="statut" required>
+                            <option value="Public">Public</option>
+                            <option value="Privé laïc">Privé laïc</option>
+                            <option value="Privé confessionnel">Privé confessionnel</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Filières proposées</label>
+                    <textarea name="filieres" rows="3" required placeholder="Ex: Informatique, Droit, Médecine, Génie civil, Gestion..."></textarea>
+                    <div class="note">Séparez les filières par des virgules</div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label>Frais annuels (minimum) - en FCFA</label>
+                        <input type="number" name="frais_min" placeholder="Ex: 50000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Frais annuels (maximum) - en FCFA</label>
+                        <input type="number" name="frais_max" placeholder="Ex: 1500000">
+                    </div>
+                </div>
+                
+                <div class="row-3">
+                    <div class="form-group">
+                        <label class="required">Qualité enseignement (1 à 5)</label>
+                        <select name="qualite" required>
+                            <option value="1">1 - Très mauvais</option>
+                            <option value="2">2 - Mauvais</option>
+                            <option value="3">3 - Moyen</option>
+                            <option value="4">4 - Bien</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Taux d'insertion professionnelle</label>
+                        <select name="insertion" required>
+                            <option value="Très faible">Très faible (&lt;30%)</option>
+                            <option value="Faible">Faible (30-50%)</option>
+                            <option value="Moyen">Moyen (50-70%)</option>
+                            <option value="Bon">Bon (70-85%)</option>
+                            <option value="Excellent">Excellent (&gt;85%)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Possibilité de bourse</label>
+                        <select name="bourse" required>
+                            <option value="Oui">Oui</option>
+                            <option value="Non">Non</option>
+                            <option value="Partielle">Partielle</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Site web officiel</label>
+                    <input type="url" name="site_web" placeholder="https://www.exemple.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Commentaire / Informations supplémentaires</label>
+                    <textarea name="commentaire" rows="3" placeholder="Avis personnel, remarques, précisions..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">📥 Enregistrer l'établissement</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <a href="/analyse" style="color: #1a5f7a; text-decoration: none; font-weight: bold;">📊 Voir l'analyse des données collectées →</a>
+        </div>
+    </div>
+</body>
+</html>
