@@ -1,5 +1,4 @@
 ID,Date,Nom_Ecole,Ville,Departement,Type_Etablissement,Statut,Filières_Proposées,Frais_Annuel_Min,Frais_Annuel_Max,Qualite_Enseignement,Taux_Insertion,Possibilite_Bourse,Site_Web,Commentaire
-1,2026-04-20 16:07:40,Universite de Douala,Douala,Littoral,Université publique,Public,"Droit,Biosciences,Mathématiques,Physique,Chimie,Informatique,",25000.0,50000.0,3,Bon,Oui,,
 2,2026-04-20 16:10:02,Universite de Yaounde 1,Yaoundé,mfoundi,Université publique,Public,"Mathématiques,Informatique,Physique,Chimie,Biosciences,etc",25000.0,50000.0,5,Excellent,Oui,,
 4,2026-04-20 16:17:29,Universite de Ngaoundere,Ngaoundéré,Vina,Université publique,Public,"Droit,Mathématiques,Physique,Chimie,Informatique,Biosciences,etc",25000.0,50000.0,4,Bon,Oui,,
 5,2026-04-20 16:24:42,Univessite de Dschang,Departement,Menoua,Université publique,Public,"Droit,Informatique,Mathématiques,Physique,Chimie,Biosciences,etc",,,5,Excellent,Oui,,
@@ -10,3 +9,4 @@ ID,Date,Nom_Ecole,Ville,Departement,Type_Etablissement,Statut,Filières_Proposé
 10,2026-04-21 22:32:15,Universite de Bafoussam,Bafoussam,Mifi,Université publique,Public,"Médecine,Génie civil,Industries,Technologies,FASEG",25000.0,50000.0,5,Excellent,Oui,,
 11,2026-04-21 22:38:41,Unversite de Ebolowa,Ebolowa,Mvila,Université publique,Public,"FS,FALSH,FASEG",25000.0,50000.0,4,Bon,Oui,,
 12,2026-04-21 22:44:56,Universite de Bamenda,Bamenda,Mezam,Université publique,Public,"FS,FALSH,FEMS,FLPS,HITL,HTTC,FEDU,FHS,COLTECH",25000.0,50000.0,5,Excellent,Oui,,
+13,2026-04-25 12:57:42,Universite de Douala,Douala,Littoral,Université publique,Public,"FS,IUT,ENSET,FSJP,FSEGA,FALSH,FMPS,IBA",25000.0,50000.0,4,Bon,Oui,,
